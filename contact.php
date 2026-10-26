@@ -102,7 +102,7 @@ require __DIR__ . '/includes/header.php';
 <?php
 $mapQuery = trim(setting('contact_map_query')) ?: trim(setting('contact_address'));
 if ($mapQuery !== ''):
-    $mapEmbed = 'https://maps.google.com/maps?q=' . urlencode($mapQuery) . '&hl=' . urlencode(current_lang()) . '&z=14&output=embed';
+    $mapEmbed = 'https://maps.google.com/maps?q=' . urlencode($mapQuery) . '&hl=' . urlencode(current_lang()) . '&z=16&output=embed';
     $mapLink  = 'https://www.google.com/maps/search/?api=1&query=' . urlencode($mapQuery);
 ?>
 <section class="map-band" aria-label="<?php echo e(current_lang() === 'sw' ? 'Ramani' : 'Map'); ?>">
