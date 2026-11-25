@@ -167,10 +167,10 @@ CREATE TABLE `settings` (
 
 INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
 ('about_text', 'Malezi na Watoto is a community-based farmers\' group committed to empowering smallholder farmers through collective action, sustainable agriculture, financial inclusion, and community development.'),
-('contact_address', 'Wakulima Agri-Food Company Ltd\n6Q9M+R8 Mswiswi, Tanzania'),
+('contact_address', 'Wakulima Agri-Food Company Ltd\n7RM9+JW6 Uhambule, Tanzania'),
 ('contact_email', 'info@watoto.co.tz'),
 ('contact_email_2', 'wakulimatzltd@gmail.com'),
-('contact_map_query', '6Q9M+R8 Mswiswi, Tanzania'),
+('contact_map_query', '-8.7159630,33.8197762'),
 ('contact_phone', '+255 767 362 220'),
 ('facebook_url', ''),
 ('ga_measurement_id', ''),

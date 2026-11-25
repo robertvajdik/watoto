@@ -58,6 +58,12 @@ require __DIR__ . '/includes/header.php';
         <dt><?php echo e(t('contact.phone_label')); ?></dt>
         <dd><a href="tel:<?php echo e(setting('contact_phone')); ?>"><?php echo e(setting('contact_phone')); ?></a></dd>
       </dl>
+      <figure class="contact-office">
+        <img src="<?php echo SITE_URL; ?>/assets/images/contact_office.jpg"
+             alt="<?php echo current_lang() === 'sw' ? 'Ofisi ya Malezi na Watoto Organization, Igurusi' : 'Malezi na Watoto Organization office in Igurusi'; ?>"
+             width="739" height="976" loading="lazy" decoding="async">
+        <figcaption><?php echo current_lang() === 'sw' ? 'Ofisi yetu, Igurusi' : 'Our office in Igurusi'; ?></figcaption>
+      </figure>
     </div>
 
     <div>
@@ -102,7 +108,11 @@ require __DIR__ . '/includes/header.php';
 <?php
 $mapQuery = trim(setting('contact_map_query')) ?: trim(setting('contact_address'));
 if ($mapQuery !== ''):
-    $mapEmbed = 'https://maps.google.com/maps?q=' . urlencode($mapQuery) . '&hl=' . urlencode(current_lang()) . '&z=16&output=embed';
+    // Normalise "lat, lng" to "lat,lng" so Google drops a pin on the exact coordinates.
+    if (preg_match('/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/', $mapQuery, $m)) {
+        $mapQuery = $m[1] . ',' . $m[2];
+    }
+    $mapEmbed = 'https://www.google.com/maps?q=' . rawurlencode($mapQuery) . '&hl=' . rawurlencode(current_lang()) . '&z=16&output=embed';
     $mapLink  = 'https://www.google.com/maps/search/?api=1&query=' . urlencode($mapQuery);
 ?>
 <section class="map-band" aria-label="<?php echo e(current_lang() === 'sw' ? 'Ramani' : 'Map'); ?>">
